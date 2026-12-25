@@ -121,7 +121,7 @@ if (!calm) {
   }, { passive: true });
 
   const stroke = (a, b, alpha) => {
-    g.strokeStyle = `rgba(170,140,255,${alpha})`;
+    g.strokeStyle = `rgba(205,214,160,${alpha})`;
     g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
   };
   const draw = [
@@ -129,7 +129,7 @@ if (!calm) {
       d.x += d.vx; d.y += d.vy;
       if (d.x < 0 || d.x > cv.width) d.vx *= -1;
       if (d.y < 0 || d.y > cv.height) d.vy *= -1;
-      g.fillStyle = '#35f2d0'; g.fillRect(d.x, d.y, 2, 2);
+      g.fillStyle = '#d9e2b0'; g.fillRect(d.x, d.y, 2, 2);
       for (const o of [...dots.slice(i + 1), mouse]) {
         const dist = Math.hypot(d.x - o.x, d.y - o.y);
         if (dist < 130) stroke(d, o, 1 - dist / 130);
@@ -147,7 +147,7 @@ if (!calm) {
     () => dots.forEach((d, i) => {                       // Bubbles
       d.y -= d.r / 14; d.x += Math.sin(t + i) * 0.4;
       if (d.y < -d.r) d.y = cv.height + d.r;
-      g.strokeStyle = i % 2 ? '#ff4fa399' : '#35f2d099';
+      g.strokeStyle = i % 2 ? '#a3b56699' : '#d9e2b099';
       g.beginPath(); g.arc(d.x, d.y, d.r, 0, 7); g.stroke();
     }),
     () => drops.forEach((y, i) => {                      // Code rain
@@ -158,7 +158,7 @@ if (!calm) {
       }
       drops[i] = y > cv.height + 180 ? 0 : y + 2 + (i % 4);
     }),
-    () => ['#ff4fa3', '#7c5cff', '#00c2ff', '#35f2d0'].forEach((color, i) => { // Waves
+    () => ['#a3b566', '#7f9148', '#cfd8a8', '#d9e2b0'].forEach((color, i) => { // Waves
       g.strokeStyle = color; g.beginPath();
       for (let x = 0; x <= cv.width; x += 10) {
         g.lineTo(x, cv.height * (0.45 + i * 0.13) + Math.sin(x / 160 + t + i) * 45);
